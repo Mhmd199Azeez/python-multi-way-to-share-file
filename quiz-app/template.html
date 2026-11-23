@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>بطاقات فن إدارة المنزل</title>
+<style>
+:root{
+  --bg:#1b1530; --bg2:#2a2050; --card:#fffaf2; --ink:#2b2340; --muted:#7a7090;
+  --gold:#f5b942; --ok:#2fb36d; --bad:#e2504c; --accent:#7c5cff; --accent2:#ff7aa8;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{
+  font-family:"Tajawal","Segoe UI","Noto Naskh Arabic","Geeza Pro",Tahoma,sans-serif;
+  background:radial-gradient(1200px 700px at 80% -10%,#3b2d73 0%,transparent 60%),
+             radial-gradient(900px 600px at -10% 110%,#4a1f4f 0%,transparent 60%),var(--bg);
+  color:#fff;min-height:100vh;
+}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 40px}
+h1{font-size:1.7rem;margin:.2em 0 .1em;text-align:center}
+.sub{color:#cfc6ef;text-align:center;margin:0 0 18px;font-size:.95rem}
+.screen{display:none}.screen.active{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ---------- home ---------- */
+.panel{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:16px;margin-bottom:14px}
+.panel h2{font-size:1.05rem;margin:0 0 10px;color:var(--gold)}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mode{border:2px solid transparent;background:rgba(255,255,255,.07);border-radius:14px;padding:10px 8px;text-align:center;cursor:pointer;color:#fff;font:inherit}
+.mode b{display:block;font-size:1rem}.mode small{color:#cfc6ef;font-size:.75rem}
+.mode.sel{border-color:var(--gold);background:rgba(245,185,66,.14)}
+.decks{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.deck{position:relative;cursor:pointer;border-radius:14px;padding:12px 12px 10px;min-height:92px;
+  background:linear-gradient(160deg,#3a2f6b,#2a2050);border:2px solid rgba(255,255,255,.08);transition:transform .15s}
+.deck:active{transform:scale(.98)}
+.deck.sel{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,185,66,.18)}
+.deck .num{position:absolute;top:8px;left:10px;font-size:.75rem;color:var(--gold);font-weight:700}
+.deck .t{font-weight:700;font-size:.92rem;line-height:1.45;padding-left:28px}
+.deck .meta{margin-top:8px;display:flex;justify-content:space-between;font-size:.75rem;color:#cfc6ef}
+.bar{height:5px;border-radius:5px;background:rgba(255,255,255,.12);margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),#9be15d)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:.85rem;cursor:pointer}
+.chip.sel{background:var(--gold);color:#2b2340;border-color:var(--gold);font-weight:700}
+.btn{display:inline-block;border:0;border-radius:14px;padding:14px 22px;font:inherit;font-size:1.05rem;font-weight:800;cursor:pointer;color:#2b2340;background:linear-gradient(180deg,#ffd36b,var(--gold));box-shadow:0 6px 0 #b9832a}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 #b9832a}
+.btn.ghost{background:rgba(255,255,255,.1);color:#fff;box-shadow:none;border:1px solid rgba(255,255,255,.2)}
+.btn.block{width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+.stat{background:rgba(255,255,255,.07);border-radius:12px;padding:8px 14px;text-align:center;min-width:96px}
+.stat b{display:block;font-size:1.25rem;color:var(--gold)}.stat span{font-size:.75rem;color:#cfc6ef}
+
+/* ---------- game ---------- */
+.hud{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.hud .box{background:rgba(255,255,255,.08);border-radius:12px;padding:6px 12px;font-weight:700;font-size:.95rem;white-space:nowrap}
+.hud .score{color:var(--gold);font-size:1.15rem}
+.hearts{letter-spacing:2px}
+.progress{height:8px;background:rgba(255,255,255,.1);border-radius:8px;overflow:hidden;margin-bottom:14px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .4s}
+.timer{height:5px;background:rgba(255,255,255,.08);border-radius:5px;overflow:hidden;margin:-8px 0 12px}
+.timer i{display:block;height:100%;background:var(--gold);width:100%}
+.stage{perspective:1400px;position:relative}
+.pile{position:absolute;inset:8px 10px -8px 10px;border-radius:22px;background:#d9cdb6;opacity:.35;transform:rotate(-2deg)}
+.pile.p2{inset:14px 18px -14px 18px;opacity:.2;transform:rotate(2.5deg)}
+.card{position:relative;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,.7,.3,1);min-height:420px}
+.card.flipped{transform:rotateY(180deg)}
+.card.deal{animation:deal .45s cubic-bezier(.2,.8,.3,1)}
+@keyframes deal{from{transform:translateY(-40px) rotate(-6deg) scale(.92);opacity:0}to{transform:none;opacity:1}}
+.face{position:absolute;top:0;left:0;right:0;min-height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;
+  background:var(--card);color:var(--ink);padding:18px 16px 16px;box-shadow:0 18px 40px rgba(0,0,0,.35);
+  display:flex;flex-direction:column;border:6px solid #fff}
+.face::before{content:"";position:absolute;inset:6px;border:2px dashed rgba(124,92,255,.25);border-radius:14px;pointer-events:none}
+.back{transform:rotateY(180deg)}
+.tag{align-self:flex-start;font-size:.72rem;background:#efe8ff;color:#5b3fd6;border-radius:999px;padding:4px 10px;font-weight:700;margin-bottom:10px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.q{font-size:1.15rem;font-weight:800;line-height:1.75;margin:0 0 14px}
+.opts{display:grid;gap:9px;margin-top:auto}
+.opt{position:relative;text-align:right;border:2px solid #e6dccb;background:#fff;border-radius:14px;padding:12px 44px 12px 12px;font:inherit;font-size:1rem;color:var(--ink);cursor:pointer;line-height:1.55;transition:transform .1s,border-color .15s}
+.opt:hover{border-color:var(--accent)}
+.opt:active{transform:scale(.985)}
+.opt .k{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:8px;background:#f1eadc;display:grid;place-items:center;font-weight:800;font-size:.85rem;color:#6b5d48}
+.opts.tf{grid-template-columns:1fr 1fr}
+.opts.tf .opt{text-align:center;padding:16px 10px;font-size:1.2rem;font-weight:800}
+.opts.tf .opt .k{display:none}
+.result-badge{font-size:3rem;text-align:center;margin:4px 0 2px}
+.result-title{text-align:center;font-size:1.35rem;font-weight:900;margin:0 0 6px}
+.result-title.ok{color:var(--ok)}.result-title.bad{color:var(--bad)}
+.pts{text-align:center;color:var(--muted);font-weight:700;margin-bottom:10px}
+.ans{background:#eefaf3;border:2px solid #bfe9d1;border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.ans small{display:block;color:#2f8a57;font-weight:800;margin-bottom:2px}
+.your{background:#fdeeee;border:2px solid #f3c4c2;border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.your small{display:block;color:#b23a36;font-weight:800;margin-bottom:2px}
+.exp{color:#4b4260;font-size:.95rem;line-height:1.7;background:#f6f1e8;border-radius:12px;padding:10px 12px}
+.back .btn{margin-top:auto}
+.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.combo{position:fixed;top:18%;left:50%;transform:translateX(-50%);font-size:2rem;font-weight:900;color:var(--gold);text-shadow:0 4px 18px rgba(0,0,0,.5);pointer-events:none;opacity:0}
+.combo.show{animation:pop 1s ease}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,10px) scale(.6)}25%{opacity:1;transform:translate(-50%,0) scale(1.1)}100%{opacity:0;transform:translate(-50%,-40px) scale(1)}}
+.topbtns{display:flex;justify-content:space-between;margin-top:14px}
+.link{background:none;border:0;color:#cfc6ef;font:inherit;cursor:pointer;text-decoration:underline;font-size:.9rem}
+
+/* ---------- results ---------- */
+.big{font-size:3.2rem;font-weight:900;text-align:center;color:var(--gold);margin:6px 0 0}
+.grade{text-align:center;font-size:1.25rem;font-weight:800;margin:0 0 14px}
+.stars{text-align:center;font-size:2.2rem;letter-spacing:6px;margin-bottom:6px}
+.brk{width:100%;border-collapse:collapse;font-size:.88rem}
+.brk td{padding:7px 4px;border-bottom:1px solid rgba(255,255,255,.08)}
+.brk td:last-child{text-align:left;white-space:nowrap;font-weight:700}
+.wrong{background:rgba(255,255,255,.06);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:.92rem;line-height:1.7}
+.wrong .wq{font-weight:700}.wrong .wa{color:#8ff0b8}.wrong .wy{color:#ffb0ad}
+.center{text-align:center}
+.gap{height:10px}
+@media (max-width:480px){.q{font-size:1.05rem}.card{min-height:440px}.modes{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- HOME -->
+<section id="home" class="screen active">
+  <h1>🃏 بطاقات فن إدارة المنزل</h1>
+  <p class="sub">اختبري نفسك في كل دروس الكتاب، واجمعي النقاط، واحطمي رقمك القياسي</p>
+  <div class="stats" id="homeStats"></div>
+
+  <div class="panel">
+    <h2>١. اختاري طريقة اللعب</h2>
+    <div class="modes">
+      <button class="mode sel" data-mode="practice"><b>📘 تدريب</b><small>بلا وقت ولا قلوب</small></button>
+      <button class="mode" data-mode="challenge"><b>❤️ تحدّي</b><small>٣ قلوب فقط</small></button>
+      <button class="mode" data-mode="speed"><b>⏱️ سرعة</b><small>٢٠ ثانية لكل بطاقة</small></button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>٢. اختاري الدروس (المجموعات)</h2>
+    <div class="row" style="margin-bottom:10px">
+      <button class="chip" id="selAll">تحديد الكل</button>
+      <button class="chip" id="selNone">إلغاء الكل</button>
+    </div>
+    <div class="decks" id="decks"></div>
+  </div>
+
+  <div class="panel">
+    <h2>٣. عدد البطاقات</h2>
+    <div class="row" id="counts">
+      <button class="chip" data-n="10">10</button>
+      <button class="chip sel" data-n="20">20</button>
+      <button class="chip" data-n="40">40</button>
+      <button class="chip" data-n="0">كل البطاقات</button>
+    </div>
+  </div>
+
+  <button class="btn block" id="startBtn">ابدئي اللعب ▶</button>
+  <div class="gap"></div>
+  <button class="btn ghost block" id="reviewBtn">🔁 مراجعة الأخطاء السابقة</button>
+  <div class="center" style="margin-top:14px"><button class="link" id="resetBtn">مسح السجل والنقاط</button></div>
+</section>
+
+<!-- GAME -->
+<section id="game" class="screen">
+  <div class="hud">
+    <div class="box" id="hudCount">1 / 20</div>
+    <div class="box hearts" id="hudHearts"></div>
+    <div class="box" id="hudStreak">🔥 0</div>
+    <div class="box score" id="hudScore">0</div>
+  </div>
+  <div class="progress"><i id="prog"></i></div>
+  <div class="timer" id="timerWrap" style="display:none"><i id="timerBar"></i></div>
+  <div class="stage">
+    <div class="pile p2"></div><div class="pile"></div>
+    <div class="card" id="card">
+      <div class="face front">
+        <div class="tag" id="qTag"></div>
+        <p class="q" id="qText"></p>
+        <div class="opts" id="opts"></div>
+      </div>
+      <div class="face back">
+        <div class="result-badge" id="rBadge"></div>
+        <p class="result-title" id="rTitle"></p>
+        <div class="pts" id="rPts"></div>
+        <div id="rYour"></div>
+        <div class="ans"><small>الإجابة الصحيحة</small><span id="rAns"></span></div>
+        <div class="exp" id="rExp"></div>
+        <div class="gap"></div>
+        <button class="btn block" id="nextBtn">البطاقة التالية ◀</button>
+      </div>
+    </div>
+  </div>
+  <div class="topbtns"><button class="link" id="quitBtn">إنهاء الجولة</button><span></span></div>
+</section>
+
+<!-- RESULTS -->
+<section id="results" class="screen">
+  <h1>🏁 نتيجة الجولة</h1>
+  <div class="stars" id="resStars"></div>
+  <p class="big" id="resScore">0</p>
+  <p class="grade" id="resGrade"></p>
+  <div class="stats" id="resStats"></div>
+  <div class="panel"><h2>النتيجة حسب الدرس</h2><table class="brk" id="resBrk"></table></div>
+  <div class="panel" id="wrongPanel"><h2>بطاقات أخطأتِ فيها</h2><div id="resWrong"></div></div>
+  <button class="btn block" id="againWrong">🔁 العبي بطاقات الأخطاء فقط</button>
+  <div class="gap"></div>
+  <button class="btn ghost block" id="homeBtn">🏠 القائمة الرئيسية</button>
+</section>
+
+</div>
+<div class="combo" id="combo"></div>
+
+<script>
+const LESSONS = /*DATA*/;
+
+const AR = n => String(n);
+const LETTERS = ['أ','ب','ج','د','هـ'];
+const $ = id => document.getElementById(id);
+const store = {
+  get(){ try { return JSON.parse(localStorage.getItem('homeQuiz')) || {}; } catch(e){ return {}; } },
+  set(v){ try { localStorage.setItem('homeQuiz', JSON.stringify(v)); } catch(e){} }
+};
+let S = store.get();
+S.best ??= 0; S.games ??= 0; S.mastered ??= {}; S.wrong ??= {}; S.total ??= 0;
+
+// flatten questions with ids
+const ALL = [];
+LESSONS.forEach((L, li) => L.q.forEach((q, qi) => ALL.push({id: li+'-'+qi, li, q:q[0], opts:q[1], a:q[2], exp:q[3]||''})));
+
+let mode = 'practice', count = 20, selected = new Set(LESSONS.map((_, i) => i));
+
+function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+
+function prepOptions(item){
+  const o = item.opts.map((t, i) => ({t, ok: i === item.a}));
+  const isTF = o.length === 2 && o[0].t === 'صح';
+  if (isTF) return {list:o, tf:true};
+  if (o.some(x => /أ و ب/.test(x.t))) return {list:o, tf:false};      // positional options: keep order
+  const fixed = o.filter(x => /ما سبق/.test(x.t));
+  const rest = shuffle(o.filter(x => !/ما سبق/.test(x.t)));
+  return {list: rest.concat(fixed), tf:false};
+}
+
+/* ---------- home ---------- */
+function renderHome(){
+  const pct = ALL.length ? Math.round(Object.keys(S.mastered).length / ALL.length * 100) : 0;
+  $('homeStats').innerHTML =
+    `<div class="stat"><b>${AR(S.best)}</b><span>أعلى نتيجة</span></div>
+     <div class="stat"><b>${AR(S.games)}</b><span>جولات</span></div>
+     <div class="stat"><b>${AR(pct)}٪</b><span>بطاقات أتقنتِها</span></div>
+     <div class="stat"><b>${AR(ALL.length)}</b><span>إجمالي البطاقات</span></div>`;
+  $('decks').innerHTML = LESSONS.map((L, i) => {
+    const qs = ALL.filter(x => x.li === i);
+    const m = qs.filter(x => S.mastered[x.id]).length;
+    const p = Math.round(m / qs.length * 100);
+    return `<div class="deck ${selected.has(i)?'sel':''}" data-i="${i}">
+      <span class="num">${AR(i+1)}</span>
+      <div class="t">${L.title.replace(/^الدرس [^:]+:\s*/,'')}</div>
+      <div class="meta"><span>${AR(qs.length)} بطاقة</span><span>أتقنتِ ${AR(p)}٪</span></div>
+      <div class="bar"><i style="width:${p}%"></i></div></div>`;
+  }).join('');
+  document.querySelectorAll('.deck').forEach(d => d.onclick = () => {
+    const i = +d.dataset.i; selected.has(i) ? selected.delete(i) : selected.add(i); renderHome();
+  });
+  $('startBtn').disabled = selected.size === 0;
+  const wc = Object.keys(S.wrong).length;
+  $('reviewBtn').textContent = `🔁 مراجعة الأخطاء السابقة (${AR(wc)})`;
+  $('reviewBtn').disabled = wc === 0;
+}
+document.querySelectorAll('.mode').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.mode').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); mode = b.dataset.mode;
+});
+document.querySelectorAll('#counts .chip').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#counts .chip').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); count = +b.dataset.n;
+});
+$('selAll').onclick = () => { LESSONS.forEach((_, i) => selected.add(i)); renderHome(); };
+$('selNone').onclick = () => { selected.clear(); renderHome(); };
+$('resetBtn').onclick = () => { if (confirm('هل تريدين مسح كل النقاط والسجل؟')) { S = {best:0,games:0,mastered:{},wrong:{},total:0}; store.set(S); renderHome(); } };
+$('startBtn').onclick = () => {
+  let pool = shuffle(ALL.filter(x => selected.has(x.li)));
+  // put not-yet-mastered cards first so every play covers new ground
+  pool.sort((a, b) => (S.mastered[a.id]?1:0) - (S.mastered[b.id]?1:0));
+  if (count) pool = pool.slice(0, count);
+  startGame(shuffle(pool));
+};
+$('reviewBtn').onclick = () => startGame(shuffle(ALL.filter(x => S.wrong[x.id])));
+
+/* ---------- game ---------- */
+let G = null, timerId = null;
+function show(id){ document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id)); window.scrollTo(0,0); }
+
+function startGame(deck){
+  if (!deck.length) return;
+  G = {deck, i:0, score:0, streak:0, bestStreak:0, correct:0, hearts: mode==='challenge'?3:0, log:[], answered:false};
+  show('game'); deal();
+}
+function hud(){
+  $('hudCount').textContent = `${AR(G.i+1)} / ${AR(G.deck.length)}`;
+  $('hudScore').textContent = AR(G.score);
+  $('hudStreak').textContent = `🔥 ${AR(G.streak)}`;
+  $('hudHearts').style.display = mode==='challenge' ? '' : 'none';
+  $('hudHearts').textContent = '❤️'.repeat(G.hearts) + '🤍'.repeat(Math.max(0,3-G.hearts));
+  $('prog').style.width = (G.i / G.deck.length * 100) + '%';
+}
+function deal(){
+  const card = $('card');
+  card.classList.remove('flipped');
+  G.answered = false;
+  const item = G.deck[G.i];
+  const P = prepOptions(item); G.cur = {item, P};
+  setTimeout(() => {
+    $('qTag').textContent = LESSONS[item.li].title;
+    $('qText').textContent = item.q;
+    const box = $('opts'); box.className = 'opts' + (P.tf ? ' tf' : '');
+    box.innerHTML = P.list.map((o, k) => `<button class="opt" data-k="${k}"><span class="k">${LETTERS[k]}</span>${P.tf ? (o.t==='صح'?'✔️ صح':'✖️ خطأ') : esc(o.t)}</button>`).join('');
+    box.querySelectorAll('.opt').forEach(b => b.onclick = () => answer(+b.dataset.k));
+    card.classList.remove('deal'); void card.offsetWidth; card.classList.add('deal');
+    hud(); fitCard(); startTimer();
+  }, 0);
+}
+function fitCard(){
+  const card = $('card'); card.style.height = '';
+  const h = Math.max(...[...card.querySelectorAll('.face')].map(f => f.offsetHeight));
+  card.style.height = h + 'px';
+}
+window.addEventListener('resize', () => G && fitCard());
+function esc(s){ return s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+function startTimer(){
+  clearInterval(timerId);
+  if (mode !== 'speed') { $('timerWrap').style.display='none'; return; }
+  $('timerWrap').style.display='';
+  const T = 20000, t0 = Date.now(); G.t0 = t0;
+  timerId = setInterval(() => {
+    const left = Math.max(0, T - (Date.now()-t0));
+    $('timerBar').style.width = (left/T*100)+'%';
+    $('timerBar').style.background = left < 5000 ? 'var(--bad)' : 'var(--gold)';
+    if (!left) { clearInterval(timerId); answer(-1); }
+  }, 100);
+}
+function answer(k){
+  if (G.answered) return; G.answered = true; clearInterval(timerId);
+  const {item, P} = G.cur;
+  const ok = k >= 0 && P.list[k].ok;
+  const right = P.list.find(o => o.ok).t;
+  let gained = 0;
+  if (ok){
+    G.streak++; G.bestStreak = Math.max(G.bestStreak, G.streak); G.correct++;
+    const mult = Math.min(1 + Math.floor((G.streak-1)/3) * 0.5, 3);
+    let base = 100;
+    if (mode === 'speed') base += Math.round(Math.max(0, 20000-(Date.now()-G.t0)) / 200);
+    gained = Math.round(base * mult);
+    G.score += gained;
+    S.mastered[item.id] = 1; delete S.wrong[item.id];
+    if (G.streak >= 3 && G.streak % 3 === 0) combo(`🔥 ${AR(G.streak)} متتالية! ×${AR(mult)}`);
+  } else {
+    G.streak = 0; if (mode==='challenge') G.hearts--;
+    S.wrong[item.id] = 1; delete S.mastered[item.id];
+  }
+  G.log.push({item, ok, your: k>=0 ? P.list[k].t : '(انتهى الوقت)', right});
+  store.set(S);
+
+  // mark option buttons briefly, then flip
+  const btns = $('opts').querySelectorAll('.opt');
+  btns.forEach((b, j) => { b.disabled = true; if (P.list[j].ok) b.style.borderColor = 'var(--ok)'; });
+  if (!ok && k >= 0) { btns[k].style.borderColor = 'var(--bad)'; $('card').classList.add('shake'); setTimeout(()=>$('card').classList.remove('shake'),450); }
+
+  $('rBadge').textContent = ok ? '🎉' : (k<0 ? '⌛' : '💔');
+  $('rTitle').textContent = ok ? 'إجابة صحيحة!' : (k<0 ? 'انتهى الوقت' : 'إجابة خاطئة');
+  $('rTitle').className = 'result-title ' + (ok ? 'ok' : 'bad');
+  $('rPts').textContent = ok ? `+${AR(gained)} نقطة` : (mode==='challenge' ? `خسرتِ قلبًا — باقي ${AR(G.hearts)}` : 'لا نقاط هذه المرة');
+  $('rYour').innerHTML = ok || k<0 ? '' : `<div class="your"><small>إجابتك</small>${esc(P.list[k].t)}</div>`;
+  $('rAns').textContent = right;
+  $('rExp').style.display = item.exp ? '' : 'none';
+  $('rExp').textContent = item.exp ? '💡 ' + item.exp : '';
+  const last = G.i === G.deck.length-1 || (mode==='challenge' && G.hearts <= 0);
+  $('nextBtn').textContent = last ? 'عرض النتيجة 🏁' : 'البطاقة التالية ◀';
+  hud(); fitCard();
+  setTimeout(() => $('card').classList.add('flipped'), ok ? 350 : 650);
+}
+$('nextBtn').onclick = () => {
+  if (G.i === G.deck.length-1 || (mode==='challenge' && G.hearts <= 0)) return finish();
+  G.i++; $('card').classList.remove('flipped'); setTimeout(deal, 300);
+};
+$('quitBtn').onclick = () => { if (!G.log.length) { clearInterval(timerId); show('home'); renderHome(); return; } if (confirm('إنهاء الجولة وعرض النتيجة؟')) finish(); };
+function combo(t){ const c = $('combo'); c.textContent = t; c.classList.remove('show'); void c.offsetWidth; c.classList.add('show'); }
+
+/* ---------- results ---------- */
+function finish(){
+  clearInterval(timerId);
+  const n = G.log.length, pct = n ? Math.round(G.correct/n*100) : 0;
+  S.games++; S.total += G.score;
+  const newBest = G.score > S.best; if (newBest) S.best = G.score;
+  store.set(S);
+  const stars = pct>=90?3:pct>=70?2:pct>=50?1:0;
+  $('resStars').textContent = '⭐'.repeat(stars) + '☆'.repeat(3-stars);
+  $('resScore').textContent = AR(G.score);
+  $('resGrade').textContent = (newBest ? '🏆 رقم قياسي جديد! — ' : '') +
+    (pct>=90?'ممتازة! أنتِ خبيرة':pct>=75?'رائع جدًا':pct>=60?'جيد، واصلي':pct>=40?'تحتاجين مراجعة':'لا تيأسي، كرري المحاولة');
+  $('resStats').innerHTML =
+    `<div class="stat"><b>${AR(G.correct)}/${AR(n)}</b><span>إجابات صحيحة</span></div>
+     <div class="stat"><b>${AR(pct)}٪</b><span>النسبة</span></div>
+     <div class="stat"><b>🔥 ${AR(G.bestStreak)}</b><span>أطول سلسلة</span></div>
+     <div class="stat"><b>${AR(S.best)}</b><span>أعلى نتيجة</span></div>`;
+  const by = {};
+  G.log.forEach(l => { const b = by[l.item.li] ??= {c:0,n:0}; b.n++; if (l.ok) b.c++; });
+  $('resBrk').innerHTML = Object.keys(by).sort((a,b)=>a-b).map(li =>
+    `<tr><td>${LESSONS[li].title}</td><td>${AR(by[li].c)}/${AR(by[li].n)}</td></tr>`).join('');
+  const wrong = G.log.filter(l => !l.ok);
+  $('wrongPanel').style.display = wrong.length ? '' : 'none';
+  $('againWrong').style.display = wrong.length ? '' : 'none';
+  $('resWrong').innerHTML = wrong.map(l =>
+    `<div class="wrong"><div class="wq">${esc(l.item.q)}</div><div class="wy">✖ ${esc(l.your)}</div><div class="wa">✔ ${esc(l.right)}</div></div>`).join('');
+  G.wrongItems = wrong.map(l => l.item);
+  show('results');
+}
+$('againWrong').onclick = () => startGame(shuffle(G.wrongItems.slice()));
+$('homeBtn').onclick = () => { show('home'); renderHome(); };
+
+document.addEventListener('keydown', e => {
+  if (!$('game').classList.contains('active')) return;
+  if ($('card').classList.contains('flipped')) { if (e.key==='Enter' || e.key===' ') { e.preventDefault(); $('nextBtn').click(); } return; }
+  const n = parseInt(e.key, 10); if (n >= 1 && n <= 5 && G.cur && n <= G.cur.P.list.length) answer(n-1);
+});
+
+renderHome();
+</script>
+</body>
+</html>
