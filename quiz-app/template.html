@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>بطاقات فن إدارة المنزل</title>
+<title>بطاقات الأحاديث النبوية التربوية</title>
 <style>
 :root{
   --bg:#1b1530; --bg2:#2a2050; --card:#fffaf2; --ink:#2b2340; --muted:#7a7090;
@@ -120,8 +120,8 @@ h1{font-size:1.7rem;margin:.2em 0 .1em;text-align:center}
 
 <!-- HOME -->
 <section id="home" class="screen active">
-  <h1>🃏 بطاقات فن إدارة المنزل</h1>
-  <p class="sub">اختبري نفسك في كل دروس الكتاب، واجمعي النقاط، واحطمي رقمك القياسي</p>
+  <h1>🃏 بطاقات الأحاديث النبوية التربوية</h1>
+  <p class="sub">اختبري نفسك في كل دروس مادة الأحاديث النبوية التربوية، واجمعي النقاط</p>
   <div class="stats" id="homeStats"></div>
 
   <div class="panel">
@@ -215,8 +215,8 @@ const AR = n => String(n);
 const LETTERS = ['أ','ب','ج','د','هـ'];
 const $ = id => document.getElementById(id);
 const store = {
-  get(){ try { return JSON.parse(localStorage.getItem('homeQuiz')) || {}; } catch(e){ return {}; } },
-  set(v){ try { localStorage.setItem('homeQuiz', JSON.stringify(v)); } catch(e){} }
+  get(){ try { return JSON.parse(localStorage.getItem('hadithQuiz')) || {}; } catch(e){ return {}; } },
+  set(v){ try { localStorage.setItem('hadithQuiz', JSON.stringify(v)); } catch(e){} }
 };
 let S = store.get();
 S.best ??= 0; S.games ??= 0; S.mastered ??= {}; S.wrong ??= {}; S.total ??= 0;
