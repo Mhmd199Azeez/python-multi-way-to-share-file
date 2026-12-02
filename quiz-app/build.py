@@ -12,6 +12,7 @@ COURSES = [
     ("data", "index.html", "بطاقات الأحاديث النبوية التربوية", "الأحاديث النبوية التربوية", "hadithQuiz"),
     ("data-marriage", "marriage.html", "بطاقات إدارة الخلافات الزوجية", "إدارة الخلافات الزوجية", "marriageQuiz"),
     ("data-parenting", "parenting.html", "بطاقات تربية الأبناء", "تربية الأبناء", "parentingQuiz"),
+    ("data-history", "history.html", "بطاقات التاريخ والسير", "التاريخ والسير", "historyQuiz"),
 ]
 
 template = (root / "template.html").read_text(encoding="utf-8")

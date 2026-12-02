@@ -52,6 +52,7 @@ h1{font-size:1.7rem;margin:.2em 0 .1em;text-align:center}
 .stat{background:rgba(255,255,255,.07);border-radius:12px;padding:8px 14px;text-align:center;min-width:96px}
 .stat b{display:block;font-size:1.25rem;color:var(--gold)}.stat span{font-size:.75rem;color:#cfc6ef}
 
+
 /* ---------- game ---------- */
 .hud{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
 .hud .box{background:rgba(255,255,255,.08);border-radius:12px;padding:6px 12px;font-weight:700;font-size:.95rem;white-space:nowrap}
@@ -112,6 +113,25 @@ h1{font-size:1.7rem;margin:.2em 0 .1em;text-align:center}
 .wrong .wq{font-weight:700}.wrong .wa{color:#8ff0b8}.wrong .wy{color:#ffb0ad}
 .center{text-align:center}
 .gap{height:10px}
+/* ---------- answer key ---------- */
+.kless{background:var(--panel,rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.1);border-radius:16px;margin-bottom:10px;overflow:hidden}
+.kless>summary{list-style:none;cursor:pointer;padding:14px 16px;font-weight:800;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.kless>summary::-webkit-details-marker{display:none}
+.kless>summary span{color:#cfc6ef;font-weight:700;font-size:.85rem;white-space:nowrap}
+.kless>summary::after{content:"▾";transition:transform .2s}
+.kless[open]>summary::after{transform:rotate(180deg)}
+.kbody{padding:0 12px 12px}
+.kq{background:var(--card);color:var(--ink);border-radius:14px;padding:12px 14px;margin-bottom:8px;line-height:1.7}
+.kq .kt{font-weight:800;margin-bottom:6px}
+.kq .kt b{color:#5b3fd6;margin-left:4px}
+.kq ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.kq li{padding:4px 8px;border-radius:8px;font-size:.95rem;color:#6b5d48}
+.kq li.ok{background:#eefaf3;color:#1f7a47;font-weight:800;border:1px solid #bfe9d1}
+.kq li.ok::before{content:"✓ "}
+.kq .ke{margin-top:6px;font-size:.88rem;color:#4b4260;background:#f6f1e8;border-radius:10px;padding:6px 10px}
+.ksearch{width:100%;padding:12px 14px;border-radius:14px;border:2px solid rgba(255,255,255,.15);background:rgba(255,255,255,.08);color:inherit;font:inherit;margin-bottom:12px}
+.ksearch::placeholder{color:#cfc6ef}
+.knone{text-align:center;color:#cfc6ef;padding:20px}
 @media (max-width:480px){.q{font-size:1.05rem}.card{min-height:440px}.modes{grid-template-columns:1fr}}
 </style>
 </head>
@@ -155,6 +175,8 @@ h1{font-size:1.7rem;margin:.2em 0 .1em;text-align:center}
   <button class="btn block" id="startBtn">ابدئي اللعب ▶</button>
   <div class="gap"></div>
   <button class="btn ghost block" id="reviewBtn">🔁 مراجعة الأخطاء السابقة</button>
+  <div class="gap"></div>
+  <button class="btn ghost block" id="keyBtn">📖 الأسئلة المحلولة لكل الدروس</button>
   <div class="center" style="margin-top:14px"><button class="link" id="resetBtn">مسح السجل والنقاط</button></div>
 </section>
 
@@ -203,6 +225,15 @@ h1{font-size:1.7rem;margin:.2em 0 .1em;text-align:center}
   <button class="btn block" id="againWrong">🔁 العبي بطاقات الأخطاء فقط</button>
   <div class="gap"></div>
   <button class="btn ghost block" id="homeBtn">🏠 القائمة الرئيسية</button>
+</section>
+
+<!-- ANSWER KEY -->
+<section id="key" class="screen">
+  <h1>📖 الأسئلة المحلولة</h1>
+  <p class="sub">كل أسئلة الدروس مع إجاباتها الصحيحة، مقسّمة حسب الدرس</p>
+  <input class="ksearch" id="kSearch" type="search" placeholder="🔎 ابحثي عن كلمة في الأسئلة أو الإجابات...">
+  <div id="kList"></div>
+  <button class="btn block" id="keyHome">🏠 القائمة الرئيسية</button>
 </section>
 
 </div>
@@ -282,6 +313,46 @@ $('startBtn').onclick = () => {
   startGame(shuffle(pool));
 };
 $('reviewBtn').onclick = () => startGame(shuffle(ALL.filter(x => S.wrong[x.id])));
+
+/* ---------- answer key ---------- */
+// stable mixed order for the answer key (same every visit), "ما سبق" options stay last
+function keyOrder(x){
+  const idx = x.opts.map((_, i) => i);
+  if (x.opts.some(t => /أ و ب/.test(t))) return idx;
+  let h = 0; for (const c of x.id + x.q) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  const rnd = () => (h = (h * 1103515245 + 12345) >>> 0) / 4294967296;
+  const rest = idx.filter(i => !/ما سبق/.test(x.opts[i])), fixed = idx.filter(i => /ما سبق/.test(x.opts[i]));
+  for (let i = rest.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [rest[i], rest[j]] = [rest[j], rest[i]]; }
+  return rest.concat(fixed);
+}
+function keyItem(x, n){
+  const tf = x.opts.length === 2 && x.opts[0] === 'صح';
+  const opts = tf ? `<ul><li class="ok">الإجابة: ${esc(x.opts[x.a])}</li></ul>`
+    : `<ul>${keyOrder(x).map((i, k) => `<li class="${i===x.a?'ok':''}">${LETTERS[k]}) ${esc(x.opts[i])}</li>`).join('')}</ul>`;
+  return `<div class="kq"><div class="kt"><b>${AR(n)}.</b>${esc(x.q)}</div>${opts}${x.exp?`<div class="ke">💡 ${esc(x.exp)}</div>`:''}</div>`;
+}
+function renderKey(){
+  const term = $('kSearch').value.trim();
+  const match = x => !term || (x.q + ' ' + x.opts.join(' ') + ' ' + x.exp).includes(term);
+  let html = '', any = false;
+  LESSONS.forEach((L, i) => {
+    const qs = ALL.filter(x => x.li === i);
+    const hits = qs.map((x, n) => [x, n+1]).filter(([x]) => match(x));
+    if (!hits.length) return;
+    any = true;
+    html += `<details class="kless" ${term?'open':''} data-i="${i}"><summary>${esc(L.title)} <span>${AR(hits.length)} سؤال</span></summary><div class="kbody">${
+      term ? hits.map(([x, n]) => keyItem(x, n)).join('') : ''}</div></details>`;
+  });
+  $('kList').innerHTML = any ? html : '<div class="knone">لا توجد نتائج</div>';
+  if (!term) document.querySelectorAll('.kless').forEach(d => d.addEventListener('toggle', () => {
+    const b = d.querySelector('.kbody');
+    if (d.open && !b.innerHTML) b.innerHTML = ALL.filter(x => x.li === +d.dataset.i).map((x, n) => keyItem(x, n+1)).join('');
+  }));
+}
+$('keyBtn').onclick = () => { $('kSearch').value = ''; renderKey(); show('key'); };
+$('keyHome').onclick = () => { renderHome(); show('home'); };
+let kTimer; $('kSearch').oninput = () => { clearTimeout(kTimer); kTimer = setTimeout(renderKey, 250); };
+
 
 /* ---------- game ---------- */
 let G = null, timerId = null;
