@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مناوبة الولادة</title>
+<meta name="claude:search" content="An Arabic study game for obstetrics and gynaecology finals, built on Self-Assessment by Ten Teachers questions. Players work a labour-ward shift answering true/false statements and clinical matching cases while a fetal heart monitor reacts to each answer. Has a 60-second blitz, a mistakes review, topic mastery bars and rank levels from student to consultant. A quiz game, flashcard drill and exam revision tool.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4ede4,#0b1f27);--panel:light-dark(#fffaf4,#12303b);--ink:light-dark(#10262f,#eef3f1);--mute:light-dark(#5a6b70,#9db3b5);
+--deep:#0e3a47;--deep2:#0a2c36;--paper:#f6efe2;--grid:#e3c9b8;--trace:#0e3a47;--acc:#e8473c;--ok:#1f8a5b;--bad:#d23a30;--gold:#f2b632;--line:light-dark(#e4d8c9,#24495a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Cairo,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.en{direction:ltr;text-align:left;font-family:"Source Sans 3",system-ui,sans-serif;unicode-bidi:isolate}
+header{background:var(--deep);color:#fff;padding:12px max(16px,calc(50% - 600px));display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header h1{font-size:clamp(24px,4vw,34px);line-height:1.05;margin:0;font-weight:800;flex:1 1 auto;cursor:pointer}
+.rank{display:flex;flex-direction:column;gap:4px;min-width:180px;flex:0 1 260px}
+.rank b{font-size:15px}.rank small{color:#b9d2d4;font-size:13px}
+.bar{height:8px;background:#ffffff26;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold);border-radius:9px;transition:width .5s}
+.monitor{background:var(--deep2);padding:10px max(16px,calc(50% - 600px)) 14px;color:#fff}
+.mhead{display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:14px;margin-bottom:8px;color:#cfe1e2}
+.fhr{font-size:30px;font-weight:800;color:#fff;line-height:1;font-variant-numeric:tabular-nums}
+.fhr small{font-size:13px;color:#9fc0c2;font-weight:600;margin-inline-start:4px}
+.lives{display:flex;gap:4px}.lives svg{width:22px;height:22px}
+.stat{display:flex;flex-direction:column;line-height:1.2}.stat b{font-size:20px;color:#fff;font-variant-numeric:tabular-nums}
+.spacer{flex:1}
+#ctg{direction:ltr;display:block;width:100%;height:150px;background:var(--paper);border-radius:10px}
+main{max-width:1240px;margin:0 auto;padding:22px 16px 60px}
+h2{font-size:clamp(22px,3vw,30px);line-height:1.1;margin:0 0 6px}
+.lead{color:var(--mute);margin:0 0 18px;max-width:68ch}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.mode{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:start;display:flex;flex-direction:column;gap:6px;transition:transform .15s,border-color .15s}
+.mode:hover{transform:translateY(-2px);border-color:var(--acc)}
+.mode b{font-size:20px}.mode span{color:var(--mute);font-size:15px}
+.mode .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--deep);color:#fff;font-weight:800;font-size:18px}
+.mode.hot .ic{background:var(--acc)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 18px}
+.seg{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:3px}
+.seg button{padding:8px 14px;min-height:40px;border-radius:9px;font-weight:600;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--deep);color:#fff}
+select{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);max-width:100%}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,28px);max-width:860px;margin:0 auto}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mute);font-size:14px;margin-bottom:10px}
+.tag{background:var(--deep);color:#fff;border-radius:99px;padding:2px 12px;font-size:13px}
+.tag.gy{background:var(--acc)}
+.stem{font-size:16px;color:var(--mute);margin:0 0 6px}
+.stmt{font-size:clamp(19px,2.6vw,24px);line-height:1.4;font-weight:600;margin:0 0 20px}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tf button{min-height:64px;border-radius:14px;font-size:20px;font-weight:800;border:2px solid var(--line);background:var(--bg)}
+.tf .t{border-color:var(--ok);color:var(--ok)}.tf .f{border-color:var(--bad);color:var(--bad)}
+.tf button:hover:not(:disabled){filter:brightness(.96);transform:translateY(-1px)}
+.tf button.sel.right{background:var(--ok);color:#fff}.tf button.sel.wrong{background:var(--bad);color:#fff}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px}
+.opts button{min-height:48px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--bg);text-align:left;font-size:16px;display:flex;gap:8px;align-items:center}
+.opts button em{font-style:normal;font-weight:700;color:var(--mute);width:1.4em;flex:none}
+.opts button:hover:not(:disabled){border-color:var(--deep)}
+.opts .right{background:var(--ok);color:#fff;border-color:var(--ok)}.opts .right em{color:#fff}
+.opts .wrong{background:var(--bad);color:#fff;border-color:var(--bad)}.opts .wrong em{color:#fff}
+.case{font-size:clamp(17px,2.2vw,20px);line-height:1.5;margin:0 0 16px;padding:14px 16px;background:var(--bg);border-radius:12px;border-inline-start:4px solid var(--acc)}
+.fb{margin-top:18px;padding:14px 16px;border-radius:12px;display:none}
+.fb.on{display:block}.fb.ok{background:color-mix(in srgb,var(--ok) 14%,transparent)}.fb.no{background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.fb h3{margin:0 0 6px;font-size:18px}.fb p{margin:0;font-size:16px}
+.fb .src{font-size:13px;color:var(--mute);margin-top:8px;display:block}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.btn{min-height:46px;padding:8px 20px;border-radius:12px;background:var(--deep);color:#fff;font-weight:700}
+.btn.acc{background:var(--acc)}.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.timer{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:14px}.timer i{display:block;height:100%;background:var(--acc);width:100%}
+.big{font-size:clamp(40px,8vw,64px);font-weight:800;line-height:1;color:var(--acc);margin:8px 0}
+.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:8px 28px;margin-top:10px}
+.tp{display:grid;grid-template-columns:minmax(0,1fr) 120px 44px;gap:10px;align-items:center;font-size:14px;padding:6px 0;border-bottom:1px solid var(--line)}
+.tp .bar{background:var(--line)}.tp .bar i{background:var(--ok)}
+.tp b{text-align:end;font-variant-numeric:tabular-nums}
+.sec{margin-top:34px}
+.pop{position:fixed;inset-inline:0;top:40%;text-align:center;font-size:42px;font-weight:800;color:var(--gold);pointer-events:none;opacity:0;text-shadow:0 2px 10px #0006}
+.pop.go{animation:pop .9s ease-out}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}20%{opacity:1;transform:scale(1.1)}100%{opacity:0;transform:translateY(-60px)}}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+kbd{font:12px "Source Sans 3",monospace;border:1px solid var(--line);border-radius:5px;padding:0 5px}
+.hint{font-size:13px;color:var(--mute);margin-top:10px}
+footer{color:var(--mute);font-size:13px;text-align:center;padding:0 16px 30px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:600px){.mhead{gap:12px}.fhr{font-size:24px}#ctg{height:110px}.tp{grid-template-columns:minmax(0,1fr) 80px 40px}}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="home">مناوبة الولادة</h1>
+  <div class="rank"><b id="rk">طالب سنة سادسة</b><div class="bar"><i id="xpb" style="width:0"></i></div><small id="xpt">0 XP</small></div>
+</header>
+<section class="monitor" aria-label="جهاز مراقبة الجنين">
+  <div class="mhead">
+    <div class="fhr"><span id="bpm">140</span><small>نبضة/د</small></div>
+    <div class="lives" id="lives" aria-label="الأرواح"></div>
+    <div class="spacer"></div>
+    <div class="stat"><span>النقاط</span><b id="sc">0</b></div>
+    <div class="stat"><span>السلسلة</span><b id="st">0</b></div>
+    <div class="stat"><span>المضاعف</span><b id="mu">×1</b></div>
+  </div>
+  <svg id="ctg" role="img" aria-label="تخطيط قلب الجنين: يرتفع مع الإجابة الصحيحة وينخفض مع الخطأ"></svg>
+</section>
+<main id="app"><p>جارِ تحميل الأسئلة…</p></main>
+<div class="pop" id="pop"></div>
+<footer>الأسئلة والإجابات والشروحات من كتاب Self-Assessment by Ten Teachers (مراجع لكتابي Obstetrics و Gynaecology by Ten Teachers). يُحفظ تقدمك على هذا الجهاز فقط.</footer>
+<script src="data.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s), app=$('#app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TOPIC_AR={"History and examination":"القصة المرضية والفحص","Maternal and perinatal mortality: the confidential enquiry":"وفيات الأمهات وحول الولادة","Conception, implantation and embryology":"الإخصاب والانغراس والأجنة","Physiological changes in pregnancy":"التغيرات الفسيولوجية في الحمل","Normal fetal development":"النمو الطبيعي للجنين","Antenatal care":"رعاية ما قبل الولادة","Antenatal imaging and fetal assessment":"التصوير وتقييم الجنين","Prenatal diagnosis":"التشخيص قبل الولادة","Second trimester miscarriage":"إجهاض الثلث الثاني","Antenatal obstetric complications":"مضاعفات الحمل","Twins and higher order multiple gestations":"الحمل بالتوائم","Disorders of placentation":"اضطرابات المشيمة وما قبل الارتعاج","Preterm labour":"الولادة المبكرة","Medical diseases of pregnancy":"الأمراض الباطنية مع الحمل","Perinatal infections":"العدوى حول الولادة","Labour":"المخاض","Operative interventions in obstetrics":"التدخلات الجراحية التوليدية","Obstetric emergencies":"طوارئ التوليد","The puerperium":"النفاس","Psychiatric disorders in pregnancy and the puerperium":"الاضطرابات النفسية والنفاس","Neonatology":"حديثو الولادة","Embryology, anatomy and physiology":"الأجنة والتشريح والفسيولوجيا","Embryology":"الأجنة","Anatomy and physiology":"التشريح والفسيولوجيا","Normal and abnormal sexual development and puberty":"النمو الجنسي والبلوغ","The normal menstrual cycle":"الدورة الشهرية الطبيعية","Disorders of the menstrual cycle":"اضطرابات الدورة الشهرية","Fertility control":"منع الحمل","Infertility":"العقم","Disorders of early pregnancy":"اضطرابات الحمل المبكر","Benign diseases of the uterus and cervix":"أمراض الرحم وعنقه الحميدة","Benign diseases of the ovary":"أمراض المبيض الحميدة","Malignant disease of the uterus and cervix":"سرطانات الرحم وعنقه","Carcinoma of the ovary and Fallopian tube":"سرطان المبيض وقناة فالوب","Conditions affecting the vulva and vagina":"أمراض الفرج والمهبل","Infections in gynaecology":"العدوى النسائية","Urogynaecology":"المسالك البولية النسائية","Uterovaginal prolapse":"هبوط الرحم والمهبل","The menopause":"سن اليأس","Common gynaecological procedures and medico-legal aspects of gynaecology":"العمليات النسائية والجوانب القانونية"};
+const tAr=t=>TOPIC_AR[t]||TOPIC_AR[t.split(':')[0]]||t.split(':')[0];
+// Build item pool
+const TF=[];MCQ.forEach((q,i)=>q.o.forEach((o,j)=>TF.push({k:'tf',id:'m'+i+'abcde'[j],p:q.p,t:q.t,stem:q.s,s:o,a:q.a[j]==='1',e:q.e,q})));
+const EM=[];EMQ.forEach((g,i)=>g.q.forEach((c,j)=>EM.push({k:'em',id:'e'+i+'_'+j,p:g.p,t:g.t,s:c,a:g.a[j],o:g.o,e:g.e})));
+const ALL=[...TF,...EM],BYID=Object.fromEntries(ALL.map(x=>[x.id,x]));
+const RANKS=[[0,'طالب سنة سادسة'],[300,'طبيب امتياز'],[900,'نائب أول'],[2000,'نائب أخصائي'],[4000,'أخصائي نساء وتوليد'],[7500,'استشاري'],[12000,'بروفيسور التوليد']];
+// Saved progress
+const KEY='obgyn-shift-v1';let S={xp:0,best:{},wrong:[],tp:{},n:0};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let part='all',topic='',G=null;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pool=src=>src.filter(x=>(part==='all'||x.p===part)&&(!topic||tAr(x.t)===topic));
+
+function rankInfo(){let i=0;while(i<RANKS.length-1&&S.xp>=RANKS[i+1][0])i++;const lo=RANKS[i][0],hi=RANKS[i+1]?.[0];return{name:RANKS[i][1],pct:hi?(S.xp-lo)/(hi-lo)*100:100,next:hi}}
+function hud(){const r=rankInfo();$('#rk').textContent=r.name;$('#xpb').style.width=r.pct+'%';$('#xpt').textContent=S.xp+' XP'+(r.next?' · الرتبة التالية عند '+r.next:'');
+ $('#sc').textContent=G?G.score:0;$('#st').textContent=G?G.streak:0;$('#mu').textContent='×'+(G?mult():1);
+ const L=G&&G.lives!=null?G.lives:3;$('#lives').innerHTML=[0,1,2].map(i=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2.1 0 3.6 1.2 5.4 3.1 1.8-1.9 3.3-3.1 5.4-3.1 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z" fill="${i<L?'#e8473c':'none'}" stroke="#e8473c" stroke-width="1.8"/></svg>`).join('');
+ $('#lives').style.visibility=G&&G.lives==null?'hidden':'visible'}
+const mult=()=>Math.min(4,1+Math.floor(G.streak/3));
+
+// CTG monitor
+const svg=$('#ctg');let pts=[],base=140,ev=0,evT=0,bpmNow=140;const N=240;
+for(let i=0;i<N;i++)pts.push(140+Math.sin(i/3)*4);
+function tick(){let target=base+Math.sin(Date.now()/700)*5+(Math.random()-.5)*6;
+ if(evT>0){const ph=1-evT/40;target+=ev*Math.sin(Math.PI*ph);evT--}
+ bpmNow=bpmNow*.6+target*.4;pts.push(bpmNow);if(pts.length>N)pts.shift();$('#bpm').textContent=Math.round(bpmNow)}
+function draw(){const w=svg.clientWidth,h=svg.clientHeight;if(!w)return;const y=v=>h-(v-80)/(200-80)*h;let g='';
+ for(let v=90;v<200;v+=10)g+=`<line x1="0" x2="${w}" y1="${y(v)}" y2="${y(v)}" stroke="#e3c9b8" stroke-width="${v%30===0?1.2:.5}"/>`;
+ for(let x=0;x<w;x+=w/24)g+=`<line y1="0" y2="${h}" x1="${x}" x2="${x}" stroke="#e3c9b8" stroke-width=".5"/>`;
+ g+=`<rect x="0" y="${y(160)}" width="${w}" height="${y(110)-y(160)}" fill="#1f8a5b" opacity=".07"/>`;
+ [180,150,120].forEach(v=>g+=`<text x="${w-6}" y="${y(v)-3}" font-size="11" fill="#9b7c68" text-anchor="end" font-family="sans-serif">${v}</text>`);
+ const d=pts.map((v,i)=>(i?'L':'M')+(i/(N-1)*w).toFixed(1)+','+y(v).toFixed(1)).join('');
+ g+=`<path d="${d}" fill="none" stroke="#0e3a47" stroke-width="1.8" stroke-linejoin="round"/>`;svg.innerHTML=g}
+const ro=new ResizeObserver(draw);ro.observe(svg);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let last=0;function loop(t){if(t-last>70){tick();draw();last=t}requestAnimationFrame(loop)}
+if(still)draw();else requestAnimationFrame(loop);
+function ctgEvent(ok){ev=ok?28:-38;evT=40;if(!ok&&G&&G.lives!=null)base=Math.max(105,base-4);if(ok)base=Math.min(150,base+1);if(still){for(let i=0;i<40;i++)tick();draw()}}
+function pop(t){const p=$('#pop');p.textContent=t;p.classList.remove('go');void p.offsetWidth;p.classList.add('go')}
+
+// Screens
+function home(){G=null;base=140;hud();clearInterval(window._tm);
+ const topics=[...new Set(ALL.filter(x=>part==='all'||x.p===part).map(x=>tAr(x.t)))];
+ if(topic&&!topics.includes(topic))topic='';
+ const wr=S.wrong.filter(id=>BYID[id]).length;
+ app.innerHTML=`<h2>مناوبتك الليلة تبدأ الآن</h2>
+ <p class="lead">كل إجابة صحيحة ترفع تخطيط قلب الجنين وتمنحك نقاط خبرة؛ وكل خطأ يسبّب تباطؤاً. اقرأ الشرح بعد كل سؤال: إنه من كتاب Ten Teachers نفسه. ${ALL.length} سؤالاً في انتظارك.</p>
+ <div class="filters"><div class="seg" role="group" aria-label="القسم">${[['all','الكل'],['ob','توليد'],['gy','نساء']].map(([k,l])=>`<button data-part="${k}" aria-pressed="${part===k}">${l}</button>`).join('')}</div>
+ <select id="tsel" aria-label="الموضوع"><option value="">كل المواضيع</option>${topics.map(t=>`<option ${t===topic?'selected':''}>${esc(t)}</option>`).join('')}</select></div>
+ <div class="modes">
+  <button class="mode hot" data-go="shift"><span class="ic">♥</span><b>المناوبة: صح أم خطأ</b><span>عبارات MCQ متتالية. ثلاث أرواح، والسلسلة تضاعف النقاط حتى ×4.</span></button>
+  <button class="mode" data-go="cases"><span class="ic">Rx</span><b>حالات الطوارئ</b><span>10 حالات سريرية (EMQ): اقرأ الحالة واختر التشخيص أو العلاج.</span></button>
+  <button class="mode" data-go="blitz"><span class="ic">60</span><b>تحدي الدقيقة</b><span>أجب عن أكبر عدد من عبارات صح/خطأ في 60 ثانية. أفضل نتيجة: ${S.best.blitz||0}</span></button>
+  <button class="mode" data-go="review" ${wr?'':'disabled style="opacity:.55"'}><span class="ic">↺</span><b>مراجعة أخطائي</b><span>${wr?wr+' سؤالاً أخطأت فيها. تخرج من القائمة حين تجيبها صحيحاً.':'لا أخطاء محفوظة بعد.'}</span></button>
+  <button class="mode" data-go="exam"><span class="ic">MCQ</span><b>امتحان كامل</b><span>سؤال MCQ بخمس عبارات كما في الامتحان: صحّح كل عبارة ثم شاهد النتيجة.</span></button>
+ </div>
+ <div class="sec"><h2>إتقان المواضيع</h2><p class="lead">نسبة إجاباتك الصحيحة في كل موضوع (بعد ${S.n} إجابة).</p><div class="topics">${mastery()}</div>
+ <div class="row"><button class="btn ghost" id="reset">مسح تقدمي</button></div></div>`;
+ app.querySelectorAll('[data-part]').forEach(b=>b.onclick=()=>{part=b.dataset.part;home()});
+ $('#tsel').onchange=e=>{topic=e.target.value};
+ app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>start(b.dataset.go));
+ $('#reset').onclick=e=>{if(e.target.dataset.c){S={xp:0,best:{},wrong:[],tp:{},n:0};save();home()}else{e.target.dataset.c=1;e.target.textContent='اضغط مرة أخرى للتأكيد'}};
+}
+function mastery(){const names=[...new Set(ALL.filter(x=>part==='all'||x.p===part).map(x=>tAr(x.t)))];
+ return names.map(n=>{const [c,t]=S.tp[n]||[0,0];const p=t?Math.round(c/t*100):0;return`<div class="tp"><span>${esc(n)}</span><div class="bar"><i style="width:${p}%;background:${p>=75?'var(--ok)':p>=50?'var(--gold)':'var(--acc)'}"></i></div><b>${t?p+'%':'–'}</b></div>`}).join('')}
+
+function start(mode){
+ let q;
+ if(mode==='review')q=shuffle(S.wrong.map(id=>BYID[id]).filter(Boolean));
+ else if(mode==='cases')q=shuffle(pool(EM)).slice(0,10);
+ else if(mode==='exam'){const qs=shuffle(MCQ.filter(x=>(part==='all'||x.p===part)&&(!topic||tAr(x.t)===topic))).slice(0,5);G={mode,list:qs,i:0,score:0,streak:0,best:0,lives:null,right:0,done:0};hud();return exam()}
+ else q=shuffle(pool(TF));
+ if(!q.length){app.innerHTML=`<div class="card"><p>لا توجد أسئلة لهذا الاختيار.</p><button class="btn" onclick="">رجوع</button></div>`;app.querySelector('.btn').onclick=home;return}
+ G={mode,list:q,i:0,score:0,streak:0,best:0,lives:mode==='shift'?3:null,right:0,done:0};
+ if(mode==='blitz'){G.end=Date.now()+60000;window._tm=setInterval(()=>{const left=G.end-Date.now();const b=$('#tbar');if(b)b.style.width=Math.max(0,left/600)+'%';if(left<=0){clearInterval(window._tm);over()}},200)}
+ hud();next()}
+function record(it,ok){S.n++;const n=tAr(it.t);const r=S.tp[n]||[0,0];r[1]++;if(ok)r[0]++;S.tp[n]=r;
+ S.wrong=S.wrong.filter(x=>x!==it.id);if(!ok)S.wrong.push(it.id);
+ G.done++;if(ok){G.right++;G.streak++;G.best=Math.max(G.best,G.streak);const pts=10*mult();G.score+=pts;S.xp+=pts;if(G.streak%5===0)pop('سلسلة '+G.streak+'!')}
+ else{G.streak=0;if(G.lives!=null)G.lives--}
+ save();ctgEvent(ok);hud()}
+function next(){
+ if(G.mode!=='blitz'&&(G.i>=G.list.length||(G.lives!=null&&G.lives<=0)))return over();
+ if(G.i>=G.list.length)G.i=0;
+ const it=G.list[G.i++];G.cur=it;G.answered=false;
+ const tag=`<span class="tag ${it.p}">${it.p==='ob'?'توليد':'نساء'} · ${esc(tAr(it.t))}</span>`;
+ const prog=G.mode==='blitz'?'<div class="timer"><i id="tbar"></i></div>':'';
+ const cnt=G.mode==='shift'?`عبارة ${G.done+1}`:G.mode==='blitz'?`${G.right} صحيحة`:`${G.i} / ${G.list.length}`;
+ if(it.k==='tf'){
+  app.innerHTML=`<div class="card" id="cd">${prog}<div class="meta">${tag}<span>${cnt}</span></div>
+  <p class="stem en">${esc(it.stem)}</p><p class="stmt en">${esc(it.s)}</p>
+  <div class="tf"><button class="t" data-v="1">صح <small class="en">True</small></button><button class="f" data-v="0">خطأ <small class="en">False</small></button></div>
+  <div class="fb" id="fb"></div><p class="hint">لوحة المفاتيح: <kbd>T</kbd> صح · <kbd>F</kbd> خطأ · <kbd>Enter</kbd> التالي</p></div>`;
+  app.querySelectorAll('.tf button').forEach(b=>b.onclick=()=>answerTF(b.dataset.v==='1',b));
+ }else{
+  app.innerHTML=`<div class="card" id="cd">${prog}<div class="meta">${tag}<span>${cnt}</span></div>
+  <p class="stem en">${esc(it.t.includes(':')?it.t.split(':').slice(1).join(':'):it.t)} — choose the single best answer</p>
+  <p class="case en">${esc(it.s)}</p>
+  <div class="opts en">${it.o.map((o,j)=>`<button data-j="${j}"><em>${'ABCDEFGHIJKLMN'[j]}</em>${esc(o)}</button>`).join('')}</div>
+  <div class="fb" id="fb"></div></div>`;
+  app.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>answerEM(+b.dataset.j));
+ }
+ if(G.mode==='blitz'){const b=$('#tbar');b.style.width=Math.max(0,(G.end-Date.now())/600)+'%'}
+ app.querySelector('button')?.focus({preventScroll:true});
+}
+function feedback(ok,title,body){const fb=$('#fb');fb.className='fb on '+(ok?'ok':'no');
+ fb.innerHTML=`<h3>${title}</h3>${body?`<p class="en">${esc(body)}</p>`:''}<div class="row"><button class="btn ${ok?'':'acc'}" id="nx">${G.lives===0?'انتهت المناوبة':'التالي'}</button><button class="btn ghost" id="qt">إنهاء</button></div>`;
+ $('#nx').onclick=next;$('#qt').onclick=over;
+ if(!ok)$('#cd').classList.add('shake');
+ if(G.mode!=='blitz')$('#nx').focus({preventScroll:true})}
+function answerTF(v,btn){if(G.answered)return;G.answered=true;const it=G.cur,ok=v===it.a;
+ app.querySelectorAll('.tf button').forEach(b=>b.disabled=true);btn.classList.add('sel',ok?'right':'wrong');record(it,ok);
+ if(G.mode==='blitz'){setTimeout(next,ok?250:900);if(!ok)$('#cd').classList.add('shake');return}
+ feedback(ok,ok?'أحسنت! +'+(10*(Math.min(4,1+Math.floor((G.streak-1)/3))))+' XP':'العبارة '+(it.a?'صحيحة':'خاطئة'),it.e||'')}
+function answerEM(j){if(G.answered)return;G.answered=true;const it=G.cur,ok=j===it.a;
+ app.querySelectorAll('.opts button').forEach((b,k)=>{b.disabled=true;if(k===it.a)b.classList.add('right');else if(k===j)b.classList.add('wrong')});
+ record(it,ok);
+ if(G.mode==='blitz'){setTimeout(next,ok?300:1100);return}
+ feedback(ok,ok?'تشخيص صحيح!':'الإجابة: '+it.o[it.a],it.e)}
+
+function exam(){
+ if(G.i>=G.list.length)return over();const q=G.list[G.i];G.sel=[null,null,null,null,null];G.answered=false;
+ app.innerHTML=`<div class="card" id="cd"><div class="meta"><span class="tag ${q.p}">${q.p==='ob'?'توليد':'نساء'} · ${esc(tAr(q.t))}</span><span>سؤال ${G.i+1} / ${G.list.length}</span></div>
+ <p class="stmt en">${esc(q.s)}</p>
+ ${q.o.map((o,j)=>`<div class="tp" style="grid-template-columns:minmax(0,1fr) auto"><span class="en">${'abcde'[j]}) ${esc(o)}</span><div class="seg" data-j="${j}"><button data-v="1" aria-pressed="false">T</button><button data-v="0" aria-pressed="false">F</button></div></div>`).join('')}
+ <div class="row"><button class="btn acc" id="chk">صحّح الإجابات</button></div><div class="fb" id="fb"></div></div>`;
+ app.querySelectorAll('.seg[data-j]').forEach(s=>s.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(G.answered)return;G.sel[+s.dataset.j]=b.dataset.v==='1';s.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+ $('#chk').onclick=()=>{if(G.answered)return;if(G.sel.includes(null)){$('#chk').textContent='أجب عن العبارات الخمس أولاً';return}G.answered=true;let c=0;
+  app.querySelectorAll('.seg[data-j]').forEach(s=>{const j=+s.dataset.j,truth=q.a[j]==='1',ok=G.sel[j]===truth;if(ok)c++;
+   const it=TF.find(x=>x.q===q&&x.id.endsWith('abcde'[j]));record(it,ok);
+   s.parentElement.style.background=`color-mix(in srgb,var(--${ok?'ok':'bad'}) 14%,transparent)`;s.insertAdjacentHTML('afterend',`<b style="color:var(--${ok?'ok':'bad'})">${truth?'T':'F'}</b>`);s.parentElement.style.gridTemplateColumns='minmax(0,1fr) auto 24px'});
+  $('#chk').remove();const fb=$('#fb');fb.className='fb on '+(c>=4?'ok':'no');
+  fb.innerHTML=`<h3>${c} / 5 عبارات صحيحة</h3><p class="en">${esc(q.e)}</p><div class="row"><button class="btn" id="nx">${G.i+1<G.list.length?'السؤال التالي':'النتيجة'}</button></div>`;
+  $('#nx').onclick=()=>{G.i++;exam()};$('#nx').focus({preventScroll:true})};
+}
+function over(){clearInterval(window._tm);if(!G)return home();
+ const m=G.mode,pct=G.done?Math.round(G.right/G.done*100):0;let rec='';
+ if(m==='blitz'||m==='shift'){const k=m;if(G.right>(S.best[k]||0)){S.best[k]=G.right;rec='<p><b>رقم قياسي جديد!</b></p>';save()}}
+ const msg=pct>=80?'أداء أخصائي. الجنين بخير والأم شاكرة.':pct>=60?'مناوبة جيدة، راجع الأخطاء قبل الامتحان.':'مناوبة صعبة، لكن كل خطأ صار في قائمة المراجعة.';
+ app.innerHTML=`<div class="card" style="text-align:center"><h2>${m==='shift'&&G.lives<=0?'انتهت الأرواح':'انتهت المناوبة'}</h2>
+ <div class="big">${G.score} نقطة</div><p>${G.right} صحيحة من ${G.done} (${pct}%) · أطول سلسلة ${G.best||0}</p>${rec}<p class="lead" style="margin-inline:auto">${msg}</p>
+ <div class="row" style="justify-content:center"><button class="btn acc" id="again">العب مجدداً</button><button class="btn ghost" id="hm">القائمة الرئيسية</button></div></div>`;
+ $('#again').onclick=()=>start(m);$('#hm').onclick=home;G.lives=null;const g=G;G=null;hud();G=null}
+$('#home').onclick=home;
+addEventListener('keydown',e=>{if(!G||e.target.tagName==='SELECT')return;const k=e.key.toLowerCase();
+ if(G.cur&&G.cur.k==='tf'&&!G.answered&&(k==='t'||k==='f')){const b=app.querySelector(k==='t'?'.tf .t':'.tf .f');b&&b.click()}
+ else if(G.cur&&G.cur.k==='em'&&!G.answered&&/^[a-n]$/.test(k)){const b=app.querySelectorAll('.opts button')[k.charCodeAt(0)-97];b&&b.click()}});
+home();
+}
+</script>
+</body>
+</html>
