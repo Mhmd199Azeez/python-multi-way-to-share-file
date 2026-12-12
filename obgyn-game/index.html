@@ -1,22 +1,22 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>مناوبة الولادة</title>
-<meta name="claude:search" content="An Arabic study game for obstetrics and gynaecology finals, built on Self-Assessment by Ten Teachers questions. Players work a labour-ward shift answering true/false statements and clinical matching cases while a fetal heart monitor reacts to each answer. Has a 60-second blitz, a mistakes review, topic mastery bars and rank levels from student to consultant. A quiz game, flashcard drill and exam revision tool.">
+<title>Labour Ward Shift</title>
+<meta name="claude:search" content="An English study game for obstetrics and gynaecology finals, built on Self-Assessment by Ten Teachers questions. Players work a labour-ward shift answering true/false statements and clinical matching cases while a fetal heart monitor reacts to each answer. Has a 60-second blitz, a mistakes review, topic mastery bars and rank levels from student to consultant. A quiz game, flashcard drill and exam revision tool.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#f4ede4,#0b1f27);--panel:light-dark(#fffaf4,#12303b);--ink:light-dark(#10262f,#eef3f1);--mute:light-dark(#5a6b70,#9db3b5);
 --deep:#0e3a47;--deep2:#0a2c36;--paper:#f6efe2;--grid:#e3c9b8;--trace:#0e3a47;--acc:#e8473c;--ok:#1f8a5b;--bad:#d23a30;--gold:#f2b632;--line:light-dark(#e4d8c9,#24495a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Cairo,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 button:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.en{direction:ltr;text-align:left;font-family:"Source Sans 3",system-ui,sans-serif;unicode-bidi:isolate}
+.en{}
 header{background:var(--deep);color:#fff;padding:12px max(16px,calc(50% - 600px));display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 header h1{font-size:clamp(24px,4vw,34px);line-height:1.05;margin:0;font-weight:800;flex:1 1 auto;cursor:pointer}
 .rank{display:flex;flex-direction:column;gap:4px;min-width:180px;flex:0 1 260px}
@@ -51,7 +51,7 @@ select{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radiu
 .stem{font-size:16px;color:var(--mute);margin:0 0 6px}
 .stmt{font-size:clamp(19px,2.6vw,24px);line-height:1.4;font-weight:600;margin:0 0 20px}
 .tf{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.tf button{min-height:64px;border-radius:14px;font-size:20px;font-weight:800;border:2px solid var(--line);background:var(--bg)}
+.tf button{min-height:64px;font-family:inherit;border-radius:14px;font-size:20px;font-weight:800;border:2px solid var(--line);background:var(--bg)}
 .tf .t{border-color:var(--ok);color:var(--ok)}.tf .f{border-color:var(--bad);color:var(--bad)}
 .tf button:hover:not(:disabled){filter:brightness(.96);transform:translateY(-1px)}
 .tf button.sel.right{background:var(--ok);color:#fff}.tf button.sel.wrong{background:var(--bad);color:#fff}
@@ -89,35 +89,34 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:0 16px 30px}
 </head>
 <body>
 <header>
-  <h1 id="home">مناوبة الولادة</h1>
-  <div class="rank"><b id="rk">طالب سنة سادسة</b><div class="bar"><i id="xpb" style="width:0"></i></div><small id="xpt">0 XP</small></div>
+  <h1 id="home">Labour Ward Shift</h1>
+  <div class="rank"><b id="rk">Final-year student</b><div class="bar"><i id="xpb" style="width:0"></i></div><small id="xpt">0 XP</small></div>
 </header>
-<section class="monitor" aria-label="جهاز مراقبة الجنين">
+<section class="monitor" aria-label="Fetal monitor">
   <div class="mhead">
-    <div class="fhr"><span id="bpm">140</span><small>نبضة/د</small></div>
-    <div class="lives" id="lives" aria-label="الأرواح"></div>
+    <div class="fhr"><span id="bpm">140</span><small>bpm</small></div>
+    <div class="lives" id="lives" aria-label="Lives"></div>
     <div class="spacer"></div>
-    <div class="stat"><span>النقاط</span><b id="sc">0</b></div>
-    <div class="stat"><span>السلسلة</span><b id="st">0</b></div>
-    <div class="stat"><span>المضاعف</span><b id="mu">×1</b></div>
+    <div class="stat"><span>Score</span><b id="sc">0</b></div>
+    <div class="stat"><span>Streak</span><b id="st">0</b></div>
+    <div class="stat"><span>Multiplier</span><b id="mu">×1</b></div>
   </div>
-  <svg id="ctg" role="img" aria-label="تخطيط قلب الجنين: يرتفع مع الإجابة الصحيحة وينخفض مع الخطأ"></svg>
+  <svg id="ctg" role="img" aria-label="CTG trace: accelerates on a right answer, decelerates on a wrong one"></svg>
 </section>
-<main id="app"><p>جارِ تحميل الأسئلة…</p></main>
+<main id="app"><p>Loading questions…</p></main>
 <div class="pop" id="pop"></div>
-<footer>الأسئلة والإجابات والشروحات من كتاب Self-Assessment by Ten Teachers (مراجع لكتابي Obstetrics و Gynaecology by Ten Teachers). يُحفظ تقدمك على هذا الجهاز فقط.</footer>
+<footer>Questions, answers and explanations from Self-Assessment by Ten Teachers (companion to Obstetrics and Gynaecology by Ten Teachers). Your progress is saved on this device only.</footer>
 <script src="data.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s), app=$('#app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const TOPIC_AR={"History and examination":"القصة المرضية والفحص","Maternal and perinatal mortality: the confidential enquiry":"وفيات الأمهات وحول الولادة","Conception, implantation and embryology":"الإخصاب والانغراس والأجنة","Physiological changes in pregnancy":"التغيرات الفسيولوجية في الحمل","Normal fetal development":"النمو الطبيعي للجنين","Antenatal care":"رعاية ما قبل الولادة","Antenatal imaging and fetal assessment":"التصوير وتقييم الجنين","Prenatal diagnosis":"التشخيص قبل الولادة","Second trimester miscarriage":"إجهاض الثلث الثاني","Antenatal obstetric complications":"مضاعفات الحمل","Twins and higher order multiple gestations":"الحمل بالتوائم","Disorders of placentation":"اضطرابات المشيمة وما قبل الارتعاج","Preterm labour":"الولادة المبكرة","Medical diseases of pregnancy":"الأمراض الباطنية مع الحمل","Perinatal infections":"العدوى حول الولادة","Labour":"المخاض","Operative interventions in obstetrics":"التدخلات الجراحية التوليدية","Obstetric emergencies":"طوارئ التوليد","The puerperium":"النفاس","Psychiatric disorders in pregnancy and the puerperium":"الاضطرابات النفسية والنفاس","Neonatology":"حديثو الولادة","Embryology, anatomy and physiology":"الأجنة والتشريح والفسيولوجيا","Embryology":"الأجنة","Anatomy and physiology":"التشريح والفسيولوجيا","Normal and abnormal sexual development and puberty":"النمو الجنسي والبلوغ","The normal menstrual cycle":"الدورة الشهرية الطبيعية","Disorders of the menstrual cycle":"اضطرابات الدورة الشهرية","Fertility control":"منع الحمل","Infertility":"العقم","Disorders of early pregnancy":"اضطرابات الحمل المبكر","Benign diseases of the uterus and cervix":"أمراض الرحم وعنقه الحميدة","Benign diseases of the ovary":"أمراض المبيض الحميدة","Malignant disease of the uterus and cervix":"سرطانات الرحم وعنقه","Carcinoma of the ovary and Fallopian tube":"سرطان المبيض وقناة فالوب","Conditions affecting the vulva and vagina":"أمراض الفرج والمهبل","Infections in gynaecology":"العدوى النسائية","Urogynaecology":"المسالك البولية النسائية","Uterovaginal prolapse":"هبوط الرحم والمهبل","The menopause":"سن اليأس","Common gynaecological procedures and medico-legal aspects of gynaecology":"العمليات النسائية والجوانب القانونية"};
-const tAr=t=>TOPIC_AR[t]||TOPIC_AR[t.split(':')[0]]||t.split(':')[0];
+const tAr=t=>t.split(':')[0];
 // Build item pool
 const TF=[];MCQ.forEach((q,i)=>q.o.forEach((o,j)=>TF.push({k:'tf',id:'m'+i+'abcde'[j],p:q.p,t:q.t,stem:q.s,s:o,a:q.a[j]==='1',e:q.e,q})));
 const EM=[];EMQ.forEach((g,i)=>g.q.forEach((c,j)=>EM.push({k:'em',id:'e'+i+'_'+j,p:g.p,t:g.t,s:c,a:g.a[j],o:g.o,e:g.e})));
 const ALL=[...TF,...EM],BYID=Object.fromEntries(ALL.map(x=>[x.id,x]));
-const RANKS=[[0,'طالب سنة سادسة'],[300,'طبيب امتياز'],[900,'نائب أول'],[2000,'نائب أخصائي'],[4000,'أخصائي نساء وتوليد'],[7500,'استشاري'],[12000,'بروفيسور التوليد']];
+const RANKS=[[0,'Final-year student'],[300,'House officer'],[900,'Senior house officer'],[2000,'Registrar'],[4000,'Specialist in O&G'],[7500,'Consultant'],[12000,'Professor of Obstetrics']];
 // Saved progress
 const KEY='obgyn-shift-v1';let S={xp:0,best:{},wrong:[],tp:{},n:0};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
@@ -127,7 +126,7 @@ const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a
 const pool=src=>src.filter(x=>(part==='all'||x.p===part)&&(!topic||tAr(x.t)===topic));
 
 function rankInfo(){let i=0;while(i<RANKS.length-1&&S.xp>=RANKS[i+1][0])i++;const lo=RANKS[i][0],hi=RANKS[i+1]?.[0];return{name:RANKS[i][1],pct:hi?(S.xp-lo)/(hi-lo)*100:100,next:hi}}
-function hud(){const r=rankInfo();$('#rk').textContent=r.name;$('#xpb').style.width=r.pct+'%';$('#xpt').textContent=S.xp+' XP'+(r.next?' · الرتبة التالية عند '+r.next:'');
+function hud(){const r=rankInfo();$('#rk').textContent=r.name;$('#xpb').style.width=r.pct+'%';$('#xpt').textContent=S.xp+' XP'+(r.next?' · next rank at '+r.next:'');
  $('#sc').textContent=G?G.score:0;$('#st').textContent=G?G.streak:0;$('#mu').textContent='×'+(G?mult():1);
  const L=G&&G.lives!=null?G.lives:3;$('#lives').innerHTML=[0,1,2].map(i=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2.1 0 3.6 1.2 5.4 3.1 1.8-1.9 3.3-3.1 5.4-3.1 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z" fill="${i<L?'#e8473c':'none'}" stroke="#e8473c" stroke-width="1.8"/></svg>`).join('');
  $('#lives').style.visibility=G&&G.lives==null?'hidden':'visible'}
@@ -158,23 +157,23 @@ function home(){G=null;base=140;hud();clearInterval(window._tm);
  const topics=[...new Set(ALL.filter(x=>part==='all'||x.p===part).map(x=>tAr(x.t)))];
  if(topic&&!topics.includes(topic))topic='';
  const wr=S.wrong.filter(id=>BYID[id]).length;
- app.innerHTML=`<h2>مناوبتك الليلة تبدأ الآن</h2>
- <p class="lead">كل إجابة صحيحة ترفع تخطيط قلب الجنين وتمنحك نقاط خبرة؛ وكل خطأ يسبّب تباطؤاً. اقرأ الشرح بعد كل سؤال: إنه من كتاب Ten Teachers نفسه. ${ALL.length} سؤالاً في انتظارك.</p>
- <div class="filters"><div class="seg" role="group" aria-label="القسم">${[['all','الكل'],['ob','توليد'],['gy','نساء']].map(([k,l])=>`<button data-part="${k}" aria-pressed="${part===k}">${l}</button>`).join('')}</div>
- <select id="tsel" aria-label="الموضوع"><option value="">كل المواضيع</option>${topics.map(t=>`<option ${t===topic?'selected':''}>${esc(t)}</option>`).join('')}</select></div>
+ app.innerHTML=`<h2>Your night shift starts now</h2>
+ <p class="lead">Every right answer gives the CTG an acceleration and earns XP; every wrong one causes a deceleration. Read the explanation after each question: it comes from Ten Teachers itself. ${ALL.length} questions are waiting.</p>
+ <div class="filters"><div class="seg" role="group" aria-label="Section">${[['all','All'],['ob','Obstetrics'],['gy','Gynaecology']].map(([k,l])=>`<button data-part="${k}" aria-pressed="${part===k}">${l}</button>`).join('')}</div>
+ <select id="tsel" aria-label="Topic"><option value="">All topics</option>${topics.map(t=>`<option ${t===topic?'selected':''}>${esc(t)}</option>`).join('')}</select></div>
  <div class="modes">
-  <button class="mode hot" data-go="shift"><span class="ic">♥</span><b>المناوبة: صح أم خطأ</b><span>عبارات MCQ متتالية. ثلاث أرواح، والسلسلة تضاعف النقاط حتى ×4.</span></button>
-  <button class="mode" data-go="cases"><span class="ic">Rx</span><b>حالات الطوارئ</b><span>10 حالات سريرية (EMQ): اقرأ الحالة واختر التشخيص أو العلاج.</span></button>
-  <button class="mode" data-go="blitz"><span class="ic">60</span><b>تحدي الدقيقة</b><span>أجب عن أكبر عدد من عبارات صح/خطأ في 60 ثانية. أفضل نتيجة: ${S.best.blitz||0}</span></button>
-  <button class="mode" data-go="review" ${wr?'':'disabled style="opacity:.55"'}><span class="ic">↺</span><b>مراجعة أخطائي</b><span>${wr?wr+' سؤالاً أخطأت فيها. تخرج من القائمة حين تجيبها صحيحاً.':'لا أخطاء محفوظة بعد.'}</span></button>
-  <button class="mode" data-go="exam"><span class="ic">MCQ</span><b>امتحان كامل</b><span>سؤال MCQ بخمس عبارات كما في الامتحان: صحّح كل عبارة ثم شاهد النتيجة.</span></button>
+  <button class="mode hot" data-go="shift"><span class="ic">♥</span><b>The shift: True or False</b><span>MCQ statements back to back. Three lives; streaks multiply points up to ×4.</span></button>
+  <button class="mode" data-go="cases"><span class="ic">Rx</span><b>Emergency cases</b><span>10 clinical cases (EMQ): read the case and pick the diagnosis or management.</span></button>
+  <button class="mode" data-go="blitz"><span class="ic">60</span><b>60-second blitz</b><span>Answer as many True/False statements as you can in 60 seconds. Best: ${S.best.blitz||0}</span></button>
+  <button class="mode" data-go="review" ${wr?'':'disabled style="opacity:.55"'}><span class="ic">↺</span><b>Review my mistakes</b><span>${wr?wr+' questions you got wrong. Each leaves the list once you answer it correctly.':'No saved mistakes yet.'}</span></button>
+  <button class="mode" data-go="exam"><span class="ic">MCQ</span><b>Exam mode</b><span>Full five-branch MCQs as in the exam: mark each branch T or F, then check.</span></button>
  </div>
- <div class="sec"><h2>إتقان المواضيع</h2><p class="lead">نسبة إجاباتك الصحيحة في كل موضوع (بعد ${S.n} إجابة).</p><div class="topics">${mastery()}</div>
- <div class="row"><button class="btn ghost" id="reset">مسح تقدمي</button></div></div>`;
+ <div class="sec"><h2>Topic mastery</h2><p class="lead">Your percentage correct in each topic (from ${S.n} answers).</p><div class="topics">${mastery()}</div>
+ <div class="row"><button class="btn ghost" id="reset">Reset my progress</button></div></div>`;
  app.querySelectorAll('[data-part]').forEach(b=>b.onclick=()=>{part=b.dataset.part;home()});
  $('#tsel').onchange=e=>{topic=e.target.value};
  app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>start(b.dataset.go));
- $('#reset').onclick=e=>{if(e.target.dataset.c){S={xp:0,best:{},wrong:[],tp:{},n:0};save();home()}else{e.target.dataset.c=1;e.target.textContent='اضغط مرة أخرى للتأكيد'}};
+ $('#reset').onclick=e=>{if(e.target.dataset.c){S={xp:0,best:{},wrong:[],tp:{},n:0};save();home()}else{e.target.dataset.c=1;e.target.textContent='Click again to confirm'}};
 }
 function mastery(){const names=[...new Set(ALL.filter(x=>part==='all'||x.p===part).map(x=>tAr(x.t)))];
  return names.map(n=>{const [c,t]=S.tp[n]||[0,0];const p=t?Math.round(c/t*100):0;return`<div class="tp"><span>${esc(n)}</span><div class="bar"><i style="width:${p}%;background:${p>=75?'var(--ok)':p>=50?'var(--gold)':'var(--acc)'}"></i></div><b>${t?p+'%':'–'}</b></div>`}).join('')}
@@ -185,27 +184,27 @@ function start(mode){
  else if(mode==='cases')q=shuffle(pool(EM)).slice(0,10);
  else if(mode==='exam'){const qs=shuffle(MCQ.filter(x=>(part==='all'||x.p===part)&&(!topic||tAr(x.t)===topic))).slice(0,5);G={mode,list:qs,i:0,score:0,streak:0,best:0,lives:null,right:0,done:0};hud();return exam()}
  else q=shuffle(pool(TF));
- if(!q.length){app.innerHTML=`<div class="card"><p>لا توجد أسئلة لهذا الاختيار.</p><button class="btn" onclick="">رجوع</button></div>`;app.querySelector('.btn').onclick=home;return}
+ if(!q.length){app.innerHTML=`<div class="card"><p>No questions for this selection.</p><button class="btn">Back</button></div>`;app.querySelector('.btn').onclick=home;return}
  G={mode,list:q,i:0,score:0,streak:0,best:0,lives:mode==='shift'?3:null,right:0,done:0};
  if(mode==='blitz'){G.end=Date.now()+60000;window._tm=setInterval(()=>{const left=G.end-Date.now();const b=$('#tbar');if(b)b.style.width=Math.max(0,left/600)+'%';if(left<=0){clearInterval(window._tm);over()}},200)}
  hud();next()}
 function record(it,ok){S.n++;const n=tAr(it.t);const r=S.tp[n]||[0,0];r[1]++;if(ok)r[0]++;S.tp[n]=r;
  S.wrong=S.wrong.filter(x=>x!==it.id);if(!ok)S.wrong.push(it.id);
- G.done++;if(ok){G.right++;G.streak++;G.best=Math.max(G.best,G.streak);const pts=10*mult();G.score+=pts;S.xp+=pts;if(G.streak%5===0)pop('سلسلة '+G.streak+'!')}
+ G.done++;if(ok){G.right++;G.streak++;G.best=Math.max(G.best,G.streak);const pts=10*mult();G.score+=pts;S.xp+=pts;if(G.streak%5===0)pop('Streak '+G.streak+'!')}
  else{G.streak=0;if(G.lives!=null)G.lives--}
  save();ctgEvent(ok);hud()}
 function next(){
  if(G.mode!=='blitz'&&(G.i>=G.list.length||(G.lives!=null&&G.lives<=0)))return over();
  if(G.i>=G.list.length)G.i=0;
  const it=G.list[G.i++];G.cur=it;G.answered=false;
- const tag=`<span class="tag ${it.p}">${it.p==='ob'?'توليد':'نساء'} · ${esc(tAr(it.t))}</span>`;
+ const tag=`<span class="tag ${it.p}">${it.p==='ob'?'Obstetrics':'Gynaecology'} · ${esc(tAr(it.t))}</span>`;
  const prog=G.mode==='blitz'?'<div class="timer"><i id="tbar"></i></div>':'';
- const cnt=G.mode==='shift'?`عبارة ${G.done+1}`:G.mode==='blitz'?`${G.right} صحيحة`:`${G.i} / ${G.list.length}`;
+ const cnt=G.mode==='shift'?`Statement ${G.done+1}`:G.mode==='blitz'?`${G.right} correct`:`${G.i} / ${G.list.length}`;
  if(it.k==='tf'){
   app.innerHTML=`<div class="card" id="cd">${prog}<div class="meta">${tag}<span>${cnt}</span></div>
   <p class="stem en">${esc(it.stem)}</p><p class="stmt en">${esc(it.s)}</p>
-  <div class="tf"><button class="t" data-v="1">صح <small class="en">True</small></button><button class="f" data-v="0">خطأ <small class="en">False</small></button></div>
-  <div class="fb" id="fb"></div><p class="hint">لوحة المفاتيح: <kbd>T</kbd> صح · <kbd>F</kbd> خطأ · <kbd>Enter</kbd> التالي</p></div>`;
+  <div class="tf"><button class="t" data-v="1">True</button><button class="f" data-v="0">False</button></div>
+  <div class="fb" id="fb"></div><p class="hint">Keyboard: <kbd>T</kbd> true · <kbd>F</kbd> false · <kbd>Enter</kbd> next</p></div>`;
   app.querySelectorAll('.tf button').forEach(b=>b.onclick=()=>answerTF(b.dataset.v==='1',b));
  }else{
   app.innerHTML=`<div class="card" id="cd">${prog}<div class="meta">${tag}<span>${cnt}</span></div>
@@ -219,42 +218,42 @@ function next(){
  app.querySelector('button')?.focus({preventScroll:true});
 }
 function feedback(ok,title,body){const fb=$('#fb');fb.className='fb on '+(ok?'ok':'no');
- fb.innerHTML=`<h3>${title}</h3>${body?`<p class="en">${esc(body)}</p>`:''}<div class="row"><button class="btn ${ok?'':'acc'}" id="nx">${G.lives===0?'انتهت المناوبة':'التالي'}</button><button class="btn ghost" id="qt">إنهاء</button></div>`;
+ fb.innerHTML=`<h3>${title}</h3>${body?`<p class="en">${esc(body)}</p>`:''}<div class="row"><button class="btn ${ok?'':'acc'}" id="nx">${G.lives===0?'End of shift':'Next'}</button><button class="btn ghost" id="qt">Finish</button></div>`;
  $('#nx').onclick=next;$('#qt').onclick=over;
  if(!ok)$('#cd').classList.add('shake');
  if(G.mode!=='blitz')$('#nx').focus({preventScroll:true})}
 function answerTF(v,btn){if(G.answered)return;G.answered=true;const it=G.cur,ok=v===it.a;
  app.querySelectorAll('.tf button').forEach(b=>b.disabled=true);btn.classList.add('sel',ok?'right':'wrong');record(it,ok);
  if(G.mode==='blitz'){setTimeout(next,ok?250:900);if(!ok)$('#cd').classList.add('shake');return}
- feedback(ok,ok?'أحسنت! +'+(10*(Math.min(4,1+Math.floor((G.streak-1)/3))))+' XP':'العبارة '+(it.a?'صحيحة':'خاطئة'),it.e||'')}
+ feedback(ok,ok?'Correct! +'+(10*(Math.min(4,1+Math.floor((G.streak-1)/3))))+' XP':'This statement is '+(it.a?'TRUE':'FALSE'),it.e||'')}
 function answerEM(j){if(G.answered)return;G.answered=true;const it=G.cur,ok=j===it.a;
  app.querySelectorAll('.opts button').forEach((b,k)=>{b.disabled=true;if(k===it.a)b.classList.add('right');else if(k===j)b.classList.add('wrong')});
  record(it,ok);
  if(G.mode==='blitz'){setTimeout(next,ok?300:1100);return}
- feedback(ok,ok?'تشخيص صحيح!':'الإجابة: '+it.o[it.a],it.e)}
+ feedback(ok,ok?'Correct!':'Answer: '+it.o[it.a],it.e)}
 
 function exam(){
  if(G.i>=G.list.length)return over();const q=G.list[G.i];G.sel=[null,null,null,null,null];G.answered=false;
- app.innerHTML=`<div class="card" id="cd"><div class="meta"><span class="tag ${q.p}">${q.p==='ob'?'توليد':'نساء'} · ${esc(tAr(q.t))}</span><span>سؤال ${G.i+1} / ${G.list.length}</span></div>
+ app.innerHTML=`<div class="card" id="cd"><div class="meta"><span class="tag ${q.p}">${q.p==='ob'?'Obstetrics':'Gynaecology'} · ${esc(tAr(q.t))}</span><span>Question ${G.i+1} / ${G.list.length}</span></div>
  <p class="stmt en">${esc(q.s)}</p>
  ${q.o.map((o,j)=>`<div class="tp" style="grid-template-columns:minmax(0,1fr) auto"><span class="en">${'abcde'[j]}) ${esc(o)}</span><div class="seg" data-j="${j}"><button data-v="1" aria-pressed="false">T</button><button data-v="0" aria-pressed="false">F</button></div></div>`).join('')}
- <div class="row"><button class="btn acc" id="chk">صحّح الإجابات</button></div><div class="fb" id="fb"></div></div>`;
+ <div class="row"><button class="btn acc" id="chk">Check answers</button></div><div class="fb" id="fb"></div></div>`;
  app.querySelectorAll('.seg[data-j]').forEach(s=>s.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(G.answered)return;G.sel[+s.dataset.j]=b.dataset.v==='1';s.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
- $('#chk').onclick=()=>{if(G.answered)return;if(G.sel.includes(null)){$('#chk').textContent='أجب عن العبارات الخمس أولاً';return}G.answered=true;let c=0;
+ $('#chk').onclick=()=>{if(G.answered)return;if(G.sel.includes(null)){$('#chk').textContent='Answer all five branches first';return}G.answered=true;let c=0;
   app.querySelectorAll('.seg[data-j]').forEach(s=>{const j=+s.dataset.j,truth=q.a[j]==='1',ok=G.sel[j]===truth;if(ok)c++;
    const it=TF.find(x=>x.q===q&&x.id.endsWith('abcde'[j]));record(it,ok);
    s.parentElement.style.background=`color-mix(in srgb,var(--${ok?'ok':'bad'}) 14%,transparent)`;s.insertAdjacentHTML('afterend',`<b style="color:var(--${ok?'ok':'bad'})">${truth?'T':'F'}</b>`);s.parentElement.style.gridTemplateColumns='minmax(0,1fr) auto 24px'});
   $('#chk').remove();const fb=$('#fb');fb.className='fb on '+(c>=4?'ok':'no');
-  fb.innerHTML=`<h3>${c} / 5 عبارات صحيحة</h3><p class="en">${esc(q.e)}</p><div class="row"><button class="btn" id="nx">${G.i+1<G.list.length?'السؤال التالي':'النتيجة'}</button></div>`;
+  fb.innerHTML=`<h3>${c} / 5 branches correct</h3><p class="en">${esc(q.e)}</p><div class="row"><button class="btn" id="nx">${G.i+1<G.list.length?'Next question':'Results'}</button></div>`;
   $('#nx').onclick=()=>{G.i++;exam()};$('#nx').focus({preventScroll:true})};
 }
 function over(){clearInterval(window._tm);if(!G)return home();
  const m=G.mode,pct=G.done?Math.round(G.right/G.done*100):0;let rec='';
- if(m==='blitz'||m==='shift'){const k=m;if(G.right>(S.best[k]||0)){S.best[k]=G.right;rec='<p><b>رقم قياسي جديد!</b></p>';save()}}
- const msg=pct>=80?'أداء أخصائي. الجنين بخير والأم شاكرة.':pct>=60?'مناوبة جيدة، راجع الأخطاء قبل الامتحان.':'مناوبة صعبة، لكن كل خطأ صار في قائمة المراجعة.';
- app.innerHTML=`<div class="card" style="text-align:center"><h2>${m==='shift'&&G.lives<=0?'انتهت الأرواح':'انتهت المناوبة'}</h2>
- <div class="big">${G.score} نقطة</div><p>${G.right} صحيحة من ${G.done} (${pct}%) · أطول سلسلة ${G.best||0}</p>${rec}<p class="lead" style="margin-inline:auto">${msg}</p>
- <div class="row" style="justify-content:center"><button class="btn acc" id="again">العب مجدداً</button><button class="btn ghost" id="hm">القائمة الرئيسية</button></div></div>`;
+ if(m==='blitz'||m==='shift'){const k=m;if(G.right>(S.best[k]||0)){S.best[k]=G.right;rec='<p><b>New personal best!</b></p>';save()}}
+ const msg=pct>=80?'Specialist-level work. Baby is well and mum is grateful.':pct>=60?'A good shift: review your mistakes before the exam.':'A tough shift, but every mistake is now on your review list.';
+ app.innerHTML=`<div class="card" style="text-align:center"><h2>${m==='shift'&&G.lives<=0?'Out of lives':'Shift over'}</h2>
+ <div class="big">${G.score} points</div><p>${G.right} correct of ${G.done} (${pct}%) · longest streak ${G.best||0}</p>${rec}<p class="lead" style="margin-inline:auto">${msg}</p>
+ <div class="row" style="justify-content:center"><button class="btn acc" id="again">Play again</button><button class="btn ghost" id="hm">Main menu</button></div></div>`;
  $('#again').onclick=()=>start(m);$('#hm').onclick=home;G.lives=null;const g=G;G=null;hud();G=null}
 $('#home').onclick=home;
 addEventListener('keydown',e=>{if(!G||e.target.tagName==='SELECT')return;const k=e.key.toLowerCase();
